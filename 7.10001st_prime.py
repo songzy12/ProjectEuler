@@ -1,27 +1,28 @@
-# https://www.hackerrank.com/contests/projecteuler/challenges/euler007
+# https://projecteuler.net/problem=7
 
 from math import sqrt
 
-T = int(input().strip())
 
-primes = [2, 3]  # put all this outside the for loop
-length = len(primes)
-t = 5
+def is_prime(t, primes):
+    for i in primes:
+        if i > sqrt(t):
+            return True
+        if t % i == 0:
+            return False
+    return True
 
-for a0 in range(T):  # NOTE: do not use the same name
-    n = int(input().strip())
 
-    def check(t):
-        for i in primes:
-            if i > sqrt(t):
-                return True
-            if t % i == 0:
-                return False
+def nth_prime(n):
+    primes = [2]
+    while len(primes) < n:
+        t = primes[-1] + 1
+        while not is_prime(t, primes):
+            t += 1
+        primes.append(t)
 
-    while length < n:
-        if check(t):
-            primes.append(t)
-            length += 1
-        t += 2
+    return primes[n - 1]
 
-    print(primes[n - 1])  # since #primes may be more than n
+
+if __name__ == "__main__":
+    n = 10001
+    print(nth_prime(n))

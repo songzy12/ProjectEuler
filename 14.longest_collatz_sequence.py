@@ -1,38 +1,31 @@
-# https://www.hackerrank.com/contests/projecteuler/challenges/euler014
-
-maxn = 5000000
-
-dp = [0 for i in range(maxn + 1)]
-dp[1] = 1
+# https://projecteuler.net/problem=14
 
 
-def solve(n):
-    if n > maxn:
-        if n % 2 == 0:
-            return solve(n // 2) + 1
-        else:
-            return solve(3 * n + 1) + 1
-
-    if dp[n] != 0:
+def compute_collatz_length(n, dp):
+    if n in dp:
         return dp[n]
+    if n == 1:
+        dp[n] = 1
+        return 1
     if n % 2 == 0:
-        dp[n] = solve(n // 2) + 1
+        dp[n] = 1 + compute_collatz_length(n // 2, dp)
+        return dp[n]
     else:
-        dp[n] = solve(3 * n + 1) + 1
-    return dp[n]
+        dp[n] = 1 + compute_collatz_length(3 * n + 1, dp)
+        return dp[n]
 
 
-for n in range(1, maxn + 1):
-    solve(n)
+def get_max_collatz(maxn):
+    max_len = 0
+    max_num = 1
+    dp = {}
+    for cur_num in range(1, maxn + 1):
+        cur_len = compute_collatz_length(cur_num, dp)
+        if cur_len > max_len:
+            max_len = cur_len
+            max_num = cur_num
+    return max_num
 
-ans = [0 for i in range(5000000 + 1)]
-for n in range(2, maxn + 1):
-    ans[n] = n
-    if dp[n] < dp[n - 1]:
-        dp[n] = dp[n - 1]
-        ans[n] = ans[n - 1]
 
-T = int(input())
-for t in range(T):
-    n = int(input())
-    print(ans[n])
+if __name__ == "__main__":
+    print(get_max_collatz(1000000))

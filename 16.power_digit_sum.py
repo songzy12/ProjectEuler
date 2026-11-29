@@ -1,12 +1,9 @@
-# https://www.hackerrank.com/contests/projecteuler/challenges/euler016
-
-T = int(raw_input())
+# https://projecteuler.net/problem=16
 
 
-def solve(N):
-    pass
+def power_digit_sum(base, exp):
+    return sum(int(digit) for digit in str(base**exp))
 
 
-for t in range(T):
-    N = int(raw_input())
-    print(solve(N))
+if __name__ == "__main__":
+    print(power_digit_sum(2, 1000))
